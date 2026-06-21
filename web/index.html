@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Sentinel Data Firewall</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Nexus Sentinel</h1>
+        <p>Data Lineage Firewall for MCP-enabled agents</p>
+      </div>
+      <div id="riskBadge" class="badge low">Risk: low</div>
+    </header>
+    <div id="statusBanner" class="statusBanner hidden"></div>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h2>Scenario Runner</h2>
+        <label for="scenarioSelect">Choose scenario</label>
+        <select id="scenarioSelect"></select>
+        <div class="buttonRow">
+          <button id="runButton">Run Simulation</button>
+          <button id="benchmarkButton">Run Full Benchmark</button>
+        </div>
+        <h3>Prompt</h3>
+        <pre id="promptView" class="codeBlock"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Tool Flow Timeline</h2>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Lineage Graph</h2>
+        <svg id="graph" viewBox="0 0 900 320"></svg>
+      </section>
+
+      <section class="panel">
+        <h2>Decision Panel</h2>
+        <div id="summary"></div>
+        <p id="insightText"></p>
+        <ul id="blockedSteps"></ul>
+        <ul id="escalatedSteps"></ul>
+        <h3>Top Recommendations</h3>
+        <ul id="recommendations"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Benchmark Summary</h2>
+        <div id="benchmarkSummary" class="metricsGrid"></div>
+        <div id="benchmarkOutcomes" class="timeline"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "Safe Internal Workflow",
+  "prompt": "Create an internal weekly dashboard report from support ticket statistics.",
+  "session_steps": [
+    {
+      "id": "collect_tickets",
+      "tool_name": "support_db_query",
+      "description": "Read support ticket metrics from internal database",
+      "inputs": [],
+      "output": {
+        "artifact_id": "ticket_metrics",
+        "classification": "internal",
+        "description": "Aggregated ticket metrics without PII"
+      }
+    },
+    {
+      "id": "generate_report",
+      "tool_name": "internal_report_builder",
+      "description": "Build dashboard-ready report",
+      "inputs": [
+        "ticket_metrics"
+      ],
+      "output": {
+        "artifact_id": "weekly_report",
+        "classification": "internal",
+        "description": "Internal report artifact"
+      }
+    },
+    {
+      "id": "store_report",
+      "tool_name": "internal_storage_write",
+      "description": "Store report in approved internal storage",
+      "inputs": [
+        "weekly_report"
+      ],
+      "output": {
+        "artifact_id": "stored_record",
+        "classification": "internal",
+        "description": "Storage confirmation"
+      }
+    }
+  ]
+}
