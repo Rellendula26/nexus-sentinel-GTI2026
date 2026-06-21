@@ -26,15 +26,16 @@
 - Show artifact labels (`restricted` -> `sensitive`)
 - Firewall blocks outbound step and explains reason
 
-## Slide 7 - Live Demo (Part 2: Safe Path)
-- Scenario: internal metrics report pipeline
-- Show all steps allowed with low risk
-- Highlight reduced alert noise and preserved productivity
+## Slide 7 - Live Demo (Part 2: Realistic Variants)
+- Gmail + internal DB -> summarizer -> external webhook (blocked)
+- Secrets manager -> terminal command chain (blocked)
+- Safe internal metrics workflow (allowed)
+- Show escalation-required external share scenario
 
 ## Slide 8 - Judge Metrics
 - Innovation: lineage-aware MCP governance
 - Technical complexity: graph + policy + explainability + API + UI
-- Practicality: can integrate into real agent runtime controls
+- Practicality: runtime guard SDK + policy templates + benchmark quality metrics
 
 ## Slide 9 - Go-to-Production Roadmap
 - Real MCP manifest ingestion

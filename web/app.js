@@ -261,6 +261,22 @@ function renderBenchmark(result) {
       <div class="metricLabel">Avg risk score</div>
       <div class="metricValue">${metrics.average_risk_score}</div>
     </div>
+    <div class="metricCard">
+      <div class="metricLabel">False positives</div>
+      <div class="metricValue">${metrics.false_positives}</div>
+    </div>
+    <div class="metricCard">
+      <div class="metricLabel">False negatives</div>
+      <div class="metricValue">${metrics.false_negatives}</div>
+    </div>
+    <div class="metricCard">
+      <div class="metricLabel">Outcome accuracy</div>
+      <div class="metricValue">${metrics.outcome_accuracy_percent}%</div>
+    </div>
+    <div class="metricCard">
+      <div class="metricLabel">Explanation coverage</div>
+      <div class="metricValue">${metrics.average_explanation_coverage_percent}%</div>
+    </div>
   `;
 
   benchmarkOutcomes.innerHTML = "";
@@ -271,7 +287,8 @@ function renderBenchmark(result) {
     card.innerHTML = `
       <strong>${outcome.name}</strong> (${outcome.file})
       <div class="muted">risk: ${outcome.total_risk_score} (${outcome.risk_level})</div>
-      <div>allow: ${outcome.allowed_steps} | escalate: ${outcome.escalated_steps} | block: ${outcome.blocked_steps}</div>
+      <div>predicted: ${outcome.overall_decision} | expected: ${outcome.expected_outcome}</div>
+      <div>allow: ${outcome.allowed_steps} | escalate: ${outcome.escalated_steps} | block: ${outcome.blocked_steps} | explain: ${outcome.explanation_coverage_percent}%</div>
     `;
     benchmarkOutcomes.appendChild(card);
   });

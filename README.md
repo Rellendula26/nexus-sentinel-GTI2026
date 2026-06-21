@@ -23,7 +23,12 @@ Nexus Sentinel detects and stops these transitions in real time.
 - Cross-tool transition policy evaluation
 - Session risk scoring from prompt + lineage risk
 - Local simulation API + interactive web UI
-- Side-by-side demo scenarios (blocked flow and safe flow)
+- Realistic MCP scenarios (CRM/webhook exfiltration, Gmail+internal DB+webhook chain, secrets-to-terminal misuse, safe internal flow)
+- Benchmark quality metrics (false positives, false negatives, outcome accuracy, explanation coverage)
+
+## Why this matters
+
+MCP-enabled agents can bridge trusted internal systems and external tools in a single workflow. That creates a new data exfiltration surface: sensitive artifacts can leak even when prompts look harmless. Nexus Sentinel introduces a runtime data-lineage control layer so teams can safely automate high-value workflows without blind trust in tool chains.
 
 ## Quick start
 

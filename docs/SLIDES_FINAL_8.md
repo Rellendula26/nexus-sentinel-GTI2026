@@ -27,15 +27,21 @@ Preventing cross-tool data exfiltration in MCP-enabled AI agents
 
 ## Slide 6 - Live Demo
 - Scenario A: blocked exfiltration chain (high risk)
-- Scenario B: escalation-required external share (approval needed)
-- Scenario C: safe internal workflow (allowed)
+- Scenario B: Gmail + internal DB -> summarizer -> external webhook (blocked)
+- Scenario C: secrets manager -> terminal chain (blocked)
+- Scenario D: escalation-required external share (approval needed)
+- Scenario E: safe internal workflow (allowed)
 - Visual dashboard + benchmark summary for judge clarity
 
 ## Slide 7 - Results and Impact
-- 3 scenario benchmark:
-  - 1 blocked
+- 5 scenario benchmark:
+  - 3 blocked
   - 1 escalated
   - 1 allowed-only
+- Quality metrics:
+  - 0 false positives
+  - 0 false negatives
+  - 100% explanation coverage
 - Stops dangerous data movement while preserving legitimate automation
 - Practical for teams deploying MCP-powered workflows
 

@@ -24,6 +24,7 @@ Output:
 - Explainable findings with evidence
 - Combined prompt + lineage risk score
 - Policy object with blocked steps and session controls
+- Benchmark quality metrics (false positives, false negatives, outcome accuracy, explanation coverage)
 
 ## Built with
 - Python 3
@@ -39,7 +40,7 @@ Output:
 ## Accomplishments we are proud of
 - Working MVP that blocks a realistic exfiltration chain
 - Interactive UI showing exactly where and why a workflow is denied
-- Dual scenario demo: blocked high-risk path and safe low-risk path
+- Multi-scenario demo: blocked high-risk paths, escalation-required path, and safe low-risk path
 - Submission-ready docs, demo flow, and presentation structure
 
 ## What we learned
@@ -55,5 +56,6 @@ Output:
 ## Demo Instructions
 1. Run terminal demo: `python3 run_demo.py`
 2. Run visual demo server: `python3 src/server.py`
-3. Open `http://127.0.0.1:8765`
-4. Compare blocked exfiltration scenario vs safe internal workflow
+3. Open the printed local URL
+4. Compare blocked exfiltration scenarios, escalation-required scenario, and safe internal workflow
+5. Run `python3 src/evaluate.py` to show benchmark quality metrics
