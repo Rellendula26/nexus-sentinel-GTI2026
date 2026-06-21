@@ -75,6 +75,18 @@ Open the printed local URL in your browser (usually `http://127.0.0.1:8765`).
 python3 src/evaluate.py
 ```
 
+### 5b) Run pilot simulation report
+
+```bash
+python3 src/pilot_simulator.py
+```
+
+### 5c) Try inline runtime guard SDK demo
+
+```bash
+python3 src/runtime_guard_demo.py
+```
+
 ### 6) Run regression tests
 
 ```bash
@@ -94,6 +106,8 @@ python3 -m unittest tests/test_policy_engine.py
 - `src/lineage_policy.py` - Data classifications, tool categories, transition rules
 - `src/nexus_sentinel.py` - Analysis engine and policy output
 - `src/server.py` - Local simulation API + static UI server
+- `src/runtime_guard.py` - Inline runtime guard SDK for tool execution
+- `src/policy_templates.py` - Policy template loader
 - `web/` - Interactive UI (timeline, graph, decision panel)
 - `scenarios/exfiltration_chain.json` - High-risk blocked path
 - `scenarios/safe_internal_flow.json` - Safe allowed path
@@ -107,3 +121,7 @@ python3 -m unittest tests/test_policy_engine.py
 - `docs/HACKATHON_EXECUTION_PLAN.md` - 9-day maximum-results plan
 - `docs/FINAL_SUBMISSION_CHECKLIST.md` - Final pre-submit checklist
 - `docs/SUBPAR_QUALITIES_AUDIT.md` - Brutally honest quality audit and optimization log
+- `docs/ICP_FOCUS.md` - Narrow target customer profile and wedge
+- `docs/GTM_EXPERIMENT_PLAN.md` - Founder-led validation experiment plan
+- `docs/YC_HACKATHON_BRIDGE.md` - Honest bridge from hackathon MVP to YC readiness
+- `docs/POLICY_TEMPLATES.md` - Policy-as-code template format and usage

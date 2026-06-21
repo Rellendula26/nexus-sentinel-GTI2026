@@ -1,0 +1,5 @@
+{
+  "name": "default-v1",
+  "description": "Balanced baseline policy for hackathon demo and sandboxed development.",
+  "transition_overrides": []
+}

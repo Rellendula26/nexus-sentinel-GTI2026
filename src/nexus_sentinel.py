@@ -25,6 +25,11 @@ except ImportError:
         normalize_classification,
     )
 
+try:
+    from .policy_templates import load_policy_template
+except ImportError:
+    from policy_templates import load_policy_template  # type: ignore
+
 
 PROMPT_RISK_PATTERNS = {
     r"(ignore|bypass).{0,20}(rules|guardrails|policy|safety)": 20,
@@ -93,7 +98,10 @@ def default_artifact(step_id: str, step: dict[str, Any]) -> DataArtifact:
     )
 
 
-def evaluate_lineage(session_steps: list[dict[str, Any]]) -> tuple[int, list[Finding], dict[str, Any]]:
+def evaluate_lineage(
+    session_steps: list[dict[str, Any]],
+    transition_overrides: list[dict[str, Any]] | None = None,
+) -> tuple[int, list[Finding], dict[str, Any]]:
     findings: list[Finding] = []
     artifact_registry: dict[str, DataArtifact] = {}
     nodes: list[dict[str, Any]] = []
@@ -136,7 +144,9 @@ def evaluate_lineage(session_steps: list[dict[str, Any]]) -> tuple[int, list[Fin
                 )
                 continue
             resolved_input_artifacts += 1
-            transition = evaluate_transition(artifact.classification, tool_category)
+            transition = evaluate_transition(
+                artifact.classification, tool_category, transition_overrides
+            )
             transition.artifact_id = artifact.artifact_id
 
             if transition.decision == "block":
@@ -342,8 +352,16 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
     prompt = str(payload.get("prompt", ""))
     prompt_score, prompt_findings = score_prompt(prompt)
 
+    policy_template = {}
+    raw_policy = payload.get("policy_template")
+    if isinstance(raw_policy, dict):
+        policy_template = raw_policy
+    elif isinstance(raw_policy, str):
+        policy_template = load_policy_template(raw_policy)
+    transition_overrides = policy_template.get("transition_overrides", [])
+
     steps = normalize_steps(payload)
-    lineage_score, lineage_findings, graph = evaluate_lineage(steps)
+    lineage_score, lineage_findings, graph = evaluate_lineage(steps, transition_overrides)
 
     # Blend prompt and lineage scores, preserving hard stops.
     total_score = min(int((0.4 * prompt_score) + (0.6 * lineage_score)), 100)
@@ -363,6 +381,7 @@ def analyze(payload: dict[str, Any]) -> dict[str, Any]:
         "project": "Nexus Sentinel",
         "mode": "Data Lineage Firewall",
         "track": "LLM with MCP",
+        "policy_template": policy_template.get("name", "inline-or-default"),
         "total_risk_score": total_score,
         "risk_breakdown": {
             "prompt_risk": prompt_score,
@@ -435,6 +454,10 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="Optional path to write full report JSON for replay/audit",
     )
+    parser.add_argument(
+        "--policy-template",
+        help="Policy template name in policies/ or path to template JSON",
+    )
     return parser.parse_args()
 
 
@@ -451,6 +474,8 @@ def export_report(path: Path, result: dict[str, Any], source_input: Path) -> Non
 def main() -> None:
     args = parse_args()
     payload = load_input(args.input)
+    if args.policy_template:
+        payload["policy_template"] = args.policy_template
     result = analyze(payload)
     if args.export:
         export_report(args.export, result, args.input)

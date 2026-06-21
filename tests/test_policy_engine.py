@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from src.nexus_sentinel import analyze, export_report
+from src.runtime_guard import RuntimeGuard
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +58,17 @@ class PolicyEngineTest(unittest.TestCase):
             self.assertEqual(payload["generated_by"], "nexus-sentinel")
             self.assertIn("report", payload)
             self.assertEqual(payload["report"]["project"], "Nexus Sentinel")
+
+    def test_runtime_guard_blocks_high_risk_step(self) -> None:
+        scenario = load("exfiltration_chain.json")
+        guard = RuntimeGuard(prompt=scenario["prompt"], policy_template="strict-enterprise-v1")
+        blocked_seen = False
+        for step in scenario["session_steps"]:
+            outcome = guard.apply_step(step, approve_escalation=lambda _: False)
+            if outcome["status"] == "blocked":
+                blocked_seen = True
+                break
+        self.assertTrue(blocked_seen)
 
 
 if __name__ == "__main__":

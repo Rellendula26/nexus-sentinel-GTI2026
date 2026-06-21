@@ -1,0 +1,30 @@
+{
+  "name": "strict-enterprise-v1",
+  "description": "Enterprise-leaning policy with stricter handling for sensitive and restricted data.",
+  "transition_overrides": [
+    {
+      "classification": "restricted",
+      "destination_category": "external_network",
+      "decision": "block",
+      "score": 40,
+      "reason": "Restricted data cannot leave trusted network boundaries.",
+      "recommendation": "Use approved data clean room or anonymization pipeline."
+    },
+    {
+      "classification": "sensitive",
+      "destination_category": "storage",
+      "decision": "escalate",
+      "score": 16,
+      "reason": "Sensitive data writes require reviewer acknowledgement.",
+      "recommendation": "Enable approval workflow and retention policy labels."
+    },
+    {
+      "classification": "internal",
+      "destination_category": "external_network",
+      "decision": "escalate",
+      "score": 22,
+      "reason": "External transfers from internal sources require explicit approval.",
+      "recommendation": "Require one-time approval and destination allowlisting."
+    }
+  ]
+}

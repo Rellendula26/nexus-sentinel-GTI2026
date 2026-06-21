@@ -62,10 +62,44 @@ def infer_tool_category(name: str, description: str = "") -> str:
     return "internal_api"
 
 
-def evaluate_transition(classification: str, destination_category: str) -> PolicyFinding:
+def _override_match(
+    data_class: str, destination: str, transition_overrides: list[dict[str, Any]] | None
+) -> PolicyFinding | None:
+    if not transition_overrides:
+        return None
+    for rule in transition_overrides:
+        rule_class = normalize_classification(str(rule.get("classification", "*")))
+        rule_destination = str(rule.get("destination_category", "*")).strip().lower() or "*"
+        class_matches = rule_class in {"*", data_class}
+        destination_matches = rule_destination in {"*", destination}
+        if not (class_matches and destination_matches):
+            continue
+        return PolicyFinding(
+            decision=str(rule.get("decision", "allow")).lower(),
+            score=int(rule.get("score", 0)),
+            artifact_id="",
+            artifact_classification=data_class,
+            destination_category=destination,
+            reason=str(rule.get("reason", "Transition overridden by policy template.")),
+            recommendation=str(
+                rule.get("recommendation", "Review policy template override behavior.")
+            ),
+        )
+    return None
+
+
+def evaluate_transition(
+    classification: str,
+    destination_category: str,
+    transition_overrides: list[dict[str, Any]] | None = None,
+) -> PolicyFinding:
     data_class = normalize_classification(classification)
     destination = destination_category.strip().lower() or "internal_api"
     level = CLASSIFICATION_LEVEL[data_class]
+
+    override = _override_match(data_class, destination, transition_overrides)
+    if override is not None:
+        return override
 
     if destination == "external_network":
         if level >= 2:

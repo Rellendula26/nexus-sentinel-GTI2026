@@ -16,6 +16,7 @@ def main() -> None:
     root = Path(__file__).resolve().parent
     python = sys.executable
     benchmark_report = root / "docs" / "BENCHMARK_REPORT.md"
+    pilot_report = root / "docs" / "PILOT_SIMULATION_REPORT.md"
     replay_dir = root / "artifacts" / "judge-replays"
     replay_dir.mkdir(parents=True, exist_ok=True)
 
@@ -28,6 +29,15 @@ def main() -> None:
             str(root / "src" / "evaluate.py"),
             "--markdown-output",
             str(benchmark_report),
+        ]
+    )
+    print("\n1b) Running pilot-style operations simulation\n")
+    run(
+        [
+            python,
+            str(root / "src" / "pilot_simulator.py"),
+            "--markdown-output",
+            str(pilot_report),
         ]
     )
 
@@ -69,6 +79,7 @@ def main() -> None:
 
     print("\nJudge flow complete.")
     print(f"Benchmark report: {benchmark_report}")
+    print(f"Pilot simulation report: {pilot_report}")
     print(f"Replay exports: {replay_dir}")
     print("Optional visual mode: python3 src/server.py then open the printed local URL.")
 
